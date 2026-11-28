@@ -1,0 +1,172 @@
+:root {
+  --bg: #0b0f14;
+  --panel: #131a22;
+  --panel-2: #1a232e;
+  --text: #eef2f6;
+  --muted: #8b98a8;
+  --line: #243041;
+
+  /* Lattafa gold, sampled from the logo */
+  --brand: #d7a73c;
+  --brand-soft: color-mix(in srgb, var(--brand) 22%, transparent);
+
+  --free: #22c55e;
+  --free-bg: #0f2a1a;
+  --soon: #f97316;
+  --soon-bg: #2e1708;
+  --busy: #ef4444;
+  --busy-bg: #2e0f12;
+  --unknown: #64748b;
+  --unknown-bg: #1a2029;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+.muted { color: var(--muted); }
+.center { text-align: center; margin-top: 4rem; }
+
+/* ---------- lobby ---------- */
+
+.lobby { padding: clamp(16px, 3vw, 40px); max-width: 1600px; margin: 0 auto; }
+
+.lobby-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.lobby-head {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--brand-soft);
+}
+.lobby-head h1 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 650; letter-spacing: -0.01em; }
+
+.brand { display: flex; align-items: center; gap: clamp(12px, 2vw, 22px); }
+.brand-logo { height: clamp(56px, 7vw, 84px); width: auto; display: block; }
+
+.summary { margin: 0.4rem 0 0; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.summary .dot { margin-left: 0.6rem; }
+.summary .dot:first-child { margin-left: 0; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot.free { background: var(--free); }
+.dot.soon { background: var(--soon); }
+.dot.busy { background: var(--busy); }
+
+.clock { text-align: right; }
+.clock-time { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; color: var(--brand); }
+.clock-date { color: var(--muted); margin-top: 0.3rem; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  --c: var(--unknown);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--c);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.card:hover { background: var(--panel-2); transform: translateY(-1px); border-color: var(--brand-soft); border-left-color: var(--c); }
+.card.tone-free { --c: var(--free); }
+.card.tone-soon { --c: var(--soon); }
+.card.tone-busy { --c: var(--busy); }
+
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.card h2 { margin: 0; font-size: 1.3rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pill {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 15%, transparent);
+}
+.meta { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.detail { margin: 6px 0 0; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.meeting { margin: 0; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.footnote { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 2rem; }
+
+.banner {
+  background: var(--soon-bg);
+  border: 1px solid color-mix(in srgb, var(--soon) 40%, transparent);
+  color: #fde7b0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+.banner-detail { opacity: 0.7; font-size: 0.85rem; }
+
+/* ---------- single room (door tablet) ---------- */
+
+.room {
+  --c: var(--unknown);
+  --cbg: var(--unknown-bg);
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(16px, 3vw, 40px);
+  background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--c) 30%, var(--cbg)) 0%, var(--cbg) 60%, var(--bg) 100%);
+  transition: background 0.6s ease;
+}
+.room.tone-free { --c: var(--free); --cbg: var(--free-bg); }
+.room.tone-soon { --c: var(--soon); --cbg: var(--soon-bg); }
+.room.tone-busy { --c: var(--busy); --cbg: var(--busy-bg); }
+
+.room-head { display: flex; justify-content: space-between; align-items: center; }
+.room-brand { display: flex; align-items: center; gap: 16px; }
+.room-logo { height: clamp(56px, 8vw, 96px); width: auto; display: block; }
+.back { color: var(--muted); font-size: 0.95rem; }
+.room-brand:hover .back, .back:hover { color: var(--text); }
+.room-clock { font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--brand); }
+
+.room-main { align-self: center; padding: 2rem 0; }
+.room-name { margin: 0; font-size: clamp(2.2rem, 7vw, 5.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+.room-state {
+  margin-top: 0.6rem;
+  font-size: clamp(1.6rem, 5vw, 3.6rem);
+  font-weight: 700;
+  color: var(--c);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.room-detail { margin-top: 0.4rem; font-size: clamp(1.1rem, 2.6vw, 1.8rem); font-variant-numeric: tabular-nums; }
+.room-meeting { margin-top: 0.8rem; font-size: clamp(1rem, 2.2vw, 1.5rem); color: var(--muted); }
+
+.room-agenda {
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 20px;
+  max-width: 720px;
+}
+.room-agenda h3 { margin: 0 0 0.6rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand); font-weight: 600; }
+.room-agenda ul { list-style: none; margin: 0; padding: 0; }
+.room-agenda li { display: flex; gap: 1rem; padding: 8px 0; border-top: 1px solid var(--line); }
+.room-agenda li:first-child { border-top: 0; }
+.room-agenda p { margin: 0; }
+.agenda-time { font-variant-numeric: tabular-nums; color: var(--muted); flex-shrink: 0; min-width: 7.5em; }
+.agenda-subject { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
