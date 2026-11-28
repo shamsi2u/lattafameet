@@ -101,7 +101,7 @@ export async function listRooms(): Promise<RoomInfo[]> {
 
   const toInfo = (r: GraphRoom): RoomInfo => ({
     email: r.emailAddress.toLowerCase(),
-    name: r.displayName,
+    name: r.displayName.replace(/\s+/g, " ").trim(),
     capacity: r.capacity ?? null,
     building: r.building ?? null,
     floor: r.floorLabel ?? (r.floorNumber != null ? String(r.floorNumber) : null),
